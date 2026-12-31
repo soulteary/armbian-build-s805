@@ -6,6 +6,7 @@ on:
 
 jobs:
   announcepush:
+    if: github.repository == 'armbian/build'
     runs-on: ubuntu-latest
     steps:
       - name: Get repo
