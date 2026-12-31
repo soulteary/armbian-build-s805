@@ -22,7 +22,7 @@ jobs:
     steps:
 
       - name: "Checkout build repo"
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: armbian/build
           ref:  main
@@ -30,7 +30,7 @@ jobs:
           clean: false
 
       - name: "Install SSH key for storage"
-        uses: shimataro/ssh-key-action@v2
+        uses: shimataro/ssh-key-action@87a8f067114a8ce263df83e9ed5c849953548bc3 # v2.8.1
         with:
           key: ${{ secrets.KEY_UPLOAD }}
           known_hosts: ${{ secrets.KNOWN_HOSTS_ARMBIAN_UPLOAD }}
@@ -101,7 +101,7 @@ jobs:
 
       - name: Create Pull Request
         id: cpr
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: '`Automatic` board configs status synchronise'
